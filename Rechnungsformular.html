@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rechnungsformular</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            margin: 0;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 20px;
+        }
+        
+        .agentur-info h2 {
+            margin: 0 0 10px 0;
+            font-size: 18px;
+            color: #333;
+        }
+        
+        .agentur-info p {
+            margin: 3px 0;
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .rechnung-info {
+            text-align: right;
+        }
+        
+        .rechnung-info h1 {
+            margin: 0;
+            font-size: 28px;
+            color: #0066cc;
+        }
+        
+        .rechnung-info p {
+            margin: 5px 0;
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            background-color: #e8e8e8;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #0066cc;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #333;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="number"],
+        textarea,
+        select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+        
+        .positionen-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        .positionen-table thead {
+            background-color: #f0f0f0;
+        }
+        
+        .positionen-table th,
+        .positionen-table td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        
+        .positionen-table th {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .positionen-table input[type="number"],
+        .positionen-table input[type="text"] {
+            width: 100%;
+            padding: 5px;
+        }
+        
+        .positionen-table .btn-remove {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .positionen-table .btn-remove:hover {
+            background-color: #c82333;
+        }
+        
+        .summen-bereich {
+            width: 100%;
+            margin-top: 20px;
+            border-top: 2px solid #333;
+            padding-top: 15px;
+        }
+        
+        .summen-zeile {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 20px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .summen-zeile.gesamt {
+            font-weight: bold;
+            font-size: 16px;
+            color: #0066cc;
+            border-top: 1px solid #ddd;
+            padding-top: 10px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-add {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .btn-add:hover {
+            background-color: #218838;
+        }
+        
+        .btn-save {
+            background-color: #0066cc;
+            color: white;
+        }
+        
+        .btn-save:hover {
+            background-color: #0052a3;
+        }
+        
+        .btn-clear {
+            background-color: #999;
+            color: white;
+        }
+        
+        .btn-clear:hover {
+            background-color: #777;
+        }
+        
+        .btn-print {
+            background-color: #ffc107;
+            color: #333;
+        }
+        
+        .btn-print:hover {
+            background-color: #e0a800;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                grid-template-columns: 1fr;
+            }
+            
+            .rechnung-info {
+                text-align: left;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            .positionen-table {
+                font-size: 12px;
+            }
+        }
+        
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+            }
+            
+            .button-group {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="agentur-info">
+                <h2>AGENTUR-DATEN</h2>
+                <input type="text" id="agentur_name" placeholder="Agenturname" style="width: 100%; margin-bottom: 5px;">
+                <input type="text" id="agentur_strasse" placeholder="Straße / Hausnummer" style="width: 100%; margin-bottom: 5px;">
+                <input type="text" id="agentur_plz" placeholder="PLZ / Ort" style="width: 100%; margin-bottom: 5px;">
+                <input type="tel" id="agentur_telefon" placeholder="Telefon" style="width: 100%; margin-bottom: 5px;">
+                <input type="email" id="agentur_email" placeholder="E-Mail" style="width: 100%;">
+            </div>
+            <div class="rechnung-info">
+                <h1>RECHNUNG</h1>
+                <p>Rechnungsnr.: <input type="text" id="rechnung_nr" placeholder="00001" style="width: 100px;"></p>
+                <p>Datum: <input type="date" id="rechnung_datum"></p>
+                <p>Fällig am: <input type="date" id="rechnung_faellig"></p>
+            </div>
+        </div>
+        
+        <form id="rechnungsFormular">
+            <!-- Kundendaten -->
+            <div class="form-section">
+                <div class="section-title">RECHNUNGSEMPFÄNGER</div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="kunde_name">Name / Firma</label>
+                        <input type="text" id="kunde_name" name="kunde_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="kunde_vorname">Vorname (falls Privatperson)</label>
+                        <input type="text" id="kunde_vorname" name="kunde_vorname">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="kunde_strasse">Straße / Hausnummer</label>
+                        <input type="text" id="kunde_strasse" name="kunde_strasse">
+                    </div>
+                    <div class="form-group">
+                        <label for="kunde_plz">PLZ / Ort</label>
+                        <input type="text" id="kunde_plz" name="kunde_plz">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="kunde_telefon">Telefon</label>
+                        <input type="tel" id="kunde_telefon" name="kunde_telefon">
+                    </div>
+                    <div class="form-group">
+                        <label for="kunde_email">E-Mail</label>
+                        <input type="email" id="kunde_email" name="kunde_email">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Rechnungspositionen -->
+            <div class="form-section">
+                <div class="section-title">RECHNUNGSPOSITIONEN</div>
+                
+                <table class="positionen-table">
+                    <thead>
+                        <tr>
+                            <th>Beschreibung</th>
+                            <th>Menge</th>
+                            <th>Einheit</th>
+                            <th>Preis (€)</th>
+                            <th>Gesamt (€)</th>
+                            <th>Aktion</th>
+                        </tr>
+                    </thead>
+                    <tbody id="positionen-body">
+                        <tr class="position-row">
+                            <td><input type="text" class="position-beschreibung" placeholder="z.B. Reiseleistung"></td>
+                            <td><input type="number" class="position-menge" value="1" min="1"></td>
+                            <td><input type="text" class="position-einheit" placeholder="z.B. Stk."></td>
+                            <td><input type="number" class="position-preis" value="0" min="0" step="0.01"></td>
+                            <td class="position-gesamt">0,00 €</td>
+                            <td><button type="button" class="btn-remove" onclick="removePosition(this)">Entf.</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <button type="button" class="btn-add" onclick="addPosition()">+ Position hinzufügen</button>
+            </div>
+            
+            <!-- Summen -->
+            <div class="summen-bereich">
+                <div class="summen-zeile">
+                    <span>Zwischensumme (€):</span>
+                    <span id="zwischensumme">0,00 €</span>
+                </div>
+                <div class="summen-zeile">
+                    <span>MwSt. (19%):</span>
+                    <span id="mwst">0,00 €</span>
+                </div>
+                <div class="summen-zeile gesamt">
+                    <span>GESAMTBETRAG (€):</span>
+                    <span id="gesamtbetrag">0,00 €</span>
+                </div>
+            </div>
+            
+            <!-- Zahlungsinformationen -->
+            <div class="form-section">
+                <div class="section-title">ZAHLUNGSINFORMATIONEN</div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="zahlungsart">Zahlungsart</label>
+                        <select id="zahlungsart" name="zahlungsart">
+                            <option value="">-- Bitte wählen --</option>
+                            <option value="Überweisung">Überweisung</option>
+                            <option value="Lastschrift">Lastschrift</option>
+                            <option value="Kreditkarte">Kreditkarte</option>
+                            <option value="Barzahlung">Barzahlung</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bankdaten">Bankverbindung (falls nötig)</label>
+                        <input type="text" id="bankdaten" placeholder="IBAN, BIC, etc.">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Notizen -->
+            <div class="form-section">
+                <div class="section-title">NOTIZEN / BEDINGUNGEN</div>
+                
+                <div class="form-row full">
+                    <div class="form-group">
+                        <label for="notizen">Weitere Informationen</label>
+                        <textarea id="notizen" name="notizen" placeholder="z.B. Zahlungsbedingungen, besondere Vereinbarungen..."></textarea>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Buttons -->
+            <div class="button-group">
+                <button type="button" class="btn-save" onclick="speichernAlsPDF()">Als PDF speichern</button>
+                <button type="button" class="btn-print" onclick="window.print()">Drucken</button>
+                <button type="reset" class="btn-clear">Formular löschen</button>
+            </div>
+        </form>
+    </div>
+    
+    <script>
+        // LocalStorage - Formular automatisch speichern beim Tippen
+        const form = document.getElementById('rechnungsFormular');
+        const allInputs = document.querySelectorAll('input, textarea, select');
+        
+        // Gespeicherte Daten beim Laden wiederherstellen
+        window.addEventListener('load', function() {
+            allInputs.forEach(input => {
+                const savedValue = localStorage.getItem(input.id);
+                if (savedValue) {
+                    input.value = savedValue;
+                }
+            });
+            calculateSums();
+        });
+        
+        // Daten beim Ändern speichern
+        allInputs.forEach(input => {
+            input.addEventListener('input', function() {
+                localStorage.setItem(this.id, this.value);
+                calculateSums();
+            });
+            input.addEventListener('change', function() {
+                localStorage.setItem(this.id, this.value);
+                calculateSums();
+            });
+        });
+        
+        // Position hinzufügen
+        function addPosition() {
+            const tbody = document.getElementById('positionen-body');
+            const newRow = document.createElement('tr');
+            newRow.className = 'position-row';
+            
+            newRow.innerHTML = `
+                <td><input type="text" class="position-beschreibung" placeholder="z.B. Reiseleistung"></td>
+                <td><input type="number" class="position-menge" value="1" min="1"></td>
+                <td><input type="text" class="position-einheit" placeholder="z.B. Stk."></td>
+                <td><input type="number" class="position-preis" value="0" min="0" step="0.01"></td>
+                <td class="position-gesamt">0,00 €</td>
+                <td><button type="button" class="btn-remove" onclick="removePosition(this)">Entf.</button></td>
+            `;
+            
+            tbody.appendChild(newRow);
+            
+            // Event-Listener für neue Felder
+            const inputs = newRow.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.addEventListener('input', calculateSums);
+                input.addEventListener('change', calculateSums);
+            });
+            
+            calculateSums();
+        }
+        
+        // Position entfernen
+        function removePosition(button) {
+            button.closest('tr').remove();
+            calculateSums();
+        }
+        
+        // Summen berechnen
+        function calculateSums() {
+            const rows = document.querySelectorAll('.position-row');
+            let zwischensumme = 0;
+            
+            rows.forEach(row => {
+                const menge = parseFloat(row.querySelector('.position-menge').value) || 0;
+                const preis = parseFloat(row.querySelector('.position-preis').value) || 0;
+                const gesamt = menge * preis;
+                
+                row.querySelector('.position-gesamt').textContent = gesamt.toFixed(2).replace('.', ',') + ' €';
+                zwischensumme += gesamt;
+            });
+            
+            const mwst = zwischensumme * 0.19;
+            const gesamtbetrag = zwischensumme + mwst;
+            
+            document.getElementById('zwischensumme').textContent = zwischensumme.toFixed(2).replace('.', ',') + ' €';
+            document.getElementById('mwst').textContent = mwst.toFixed(2).replace('.', ',') + ' €';
+            document.getElementById('gesamtbetrag').textContent = gesamtbetrag.toFixed(2).replace('.', ',') + ' €';
+        }
+        
+        // PDF-Export
+        function speichernAlsPDF() {
+            const element = document.querySelector('.container');
+            const opt = {
+                margin: 10,
+                filename: 'Rechnung.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+            };
+            
+            if (typeof html2pdf === 'undefined') {
+                alert('PDF-Funktion wird vorbereitet. Bitte nutzen Sie "Drucken" > "Als PDF speichern" als Alternative.');
+                window.print();
+            } else {
+                html2pdf().set(opt).from(element).save();
+            }
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</body>
+</html>
